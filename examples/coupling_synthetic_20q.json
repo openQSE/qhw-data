@@ -1,0 +1,91 @@
+{
+  "schema": "qhw-coupling-v1",
+  "provider": "synthetic",
+  "device": {
+    "id": "synthetic-20q-grid",
+    "name": "Synthetic 20Q Grid",
+    "provider": "synthetic",
+    "num_qubits": 20,
+    "version": "0.1"
+  },
+  "coupling": {
+    "directed": false,
+    "nodes": [
+      "QB1",
+      "QB2",
+      "QB3",
+      "QB4"
+    ],
+    "edges": [
+      [
+        "QB1",
+        "QB2"
+      ],
+      [
+        "QB2",
+        "QB3"
+      ],
+      [
+        "QB3",
+        "QB4"
+      ]
+    ],
+    "source": [
+      "synthetic.grid"
+    ]
+  },
+  "operations": [
+    {
+      "name": "rx",
+      "native_name": "prx",
+      "arity": 1,
+      "parameters": [
+        "angle",
+        "phase"
+      ],
+      "supported_loci": [
+        [
+          "QB1"
+        ],
+        [
+          "QB2"
+        ],
+        [
+          "QB3"
+        ],
+        [
+          "QB4"
+        ]
+      ]
+    },
+    {
+      "name": "cz",
+      "native_name": "cz",
+      "arity": 2,
+      "parameters": [],
+      "supported_loci": [
+        [
+          "QB1",
+          "QB2"
+        ],
+        [
+          "QB2",
+          "QB3"
+        ],
+        [
+          "QB3",
+          "QB4"
+        ]
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Synthetic subset of a larger coupling graph."
+  },
+  "extensions": {},
+  "raw": {
+    "included": false,
+    "format": null,
+    "artifacts": []
+  }
+}

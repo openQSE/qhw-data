@@ -1,0 +1,95 @@
+{
+  "schema": "qhw-calibration-v1",
+  "provider": "synthetic",
+  "device": {
+    "id": "synthetic-20q-grid",
+    "name": "Synthetic 20Q Grid",
+    "provider": "synthetic",
+    "num_qubits": 20,
+    "version": "0.1"
+  },
+  "calibration": {
+    "calibration_set_id": "synthetic-calibration-001",
+    "quality_metric_set_id": "synthetic-quality-001",
+    "timestamp": "2026-05-16T13:00:00Z",
+    "valid_from": "2026-05-16T13:00:00Z",
+    "valid_until": null,
+    "created_at": "2026-05-16T13:00:00Z",
+    "ended_at": null,
+    "invalid": false,
+    "observation_count": 2,
+    "quality_metric_count": 2,
+    "summaries": {
+      "qubits": {
+        "QB1": {
+          "t1_seconds": 0.000025,
+          "readout_fidelity": 0.97
+        }
+      },
+      "gates": {
+        "prx": {
+          "duration_seconds": 4e-8,
+          "mean_fidelity": 0.999
+        }
+      }
+    }
+  },
+  "metadata": {},
+  "extensions": {
+    "synthetic.v1": {
+      "observations": [
+        {
+          "id": "obs-001",
+          "path": "qubits.QB1.t1",
+          "name": "t1",
+          "value": 0.000025,
+          "unit": "s",
+          "uncertainty": null,
+          "invalid": false,
+          "created_at": "2026-05-16T13:00:00Z",
+          "modified_at": "2026-05-16T13:00:00Z"
+        },
+        {
+          "id": "obs-002",
+          "path": "gates.prx.QB1.duration",
+          "name": "duration",
+          "value": 4e-8,
+          "unit": "s",
+          "uncertainty": null,
+          "invalid": false,
+          "created_at": "2026-05-16T13:00:00Z",
+          "modified_at": "2026-05-16T13:00:00Z"
+        }
+      ],
+      "quality_metrics": [
+        {
+          "id": "metric-001",
+          "path": "qubits.QB1.readout_fidelity",
+          "name": "readout_fidelity",
+          "value": 0.97,
+          "unit": "",
+          "uncertainty": null,
+          "invalid": false,
+          "created_at": "2026-05-16T13:00:00Z",
+          "modified_at": "2026-05-16T13:00:00Z"
+        },
+        {
+          "id": "metric-002",
+          "path": "gates.prx.QB1.fidelity",
+          "name": "fidelity",
+          "value": 0.999,
+          "unit": "",
+          "uncertainty": null,
+          "invalid": false,
+          "created_at": "2026-05-16T13:00:00Z",
+          "modified_at": "2026-05-16T13:00:00Z"
+        }
+      ]
+    }
+  },
+  "raw": {
+    "included": false,
+    "format": null,
+    "artifacts": []
+  }
+}

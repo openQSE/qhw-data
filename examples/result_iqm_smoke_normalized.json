@@ -1,0 +1,137 @@
+{
+  "schema": "qhw-result-v1",
+  "provider": "iqm",
+  "device": {
+    "id": "ornl-iqm-20q",
+    "name": "ornl-iqm-20q",
+    "provider": "iqm",
+    "num_qubits": 20
+  },
+  "job": {
+    "id": "7a4c17d1-3f3a-4f84-8cf1-815ef1f1d2d9",
+    "status": "completed",
+    "provider_status": "ready",
+    "submitted_by": "a2e"
+  },
+  "result": {
+    "shots": 100,
+    "num_circuits": 1,
+    "counts": {
+      "0": 100
+    },
+    "statevector": null,
+    "memory": null,
+    "observables": null,
+    "success": true
+  },
+  "timing": {
+    "timestamps": {
+      "created_at": "2026-05-11T09:27:17Z",
+      "submitted_at": "2026-05-11T09:27:18Z",
+      "accepted_at": "2026-05-11T09:27:18.200000Z",
+      "received_at": "2026-05-11T09:27:18.200000Z",
+      "queued_at": "2026-05-11T09:27:18.250000Z",
+      "validation_started_at": "2026-05-11T09:27:18.250000Z",
+      "validation_ended_at": "2026-05-11T09:27:18.252000Z",
+      "compilation_started_at": "2026-05-11T09:27:18.300000Z",
+      "compilation_ended_at": "2026-05-11T09:27:18.550000Z",
+      "execution_started_at": "2026-05-11T09:27:19Z",
+      "execution_ended_at": "2026-05-11T09:27:19.020000Z",
+      "postprocess_started_at": "2026-05-11T09:27:19.021000Z",
+      "postprocess_ended_at": "2026-05-11T09:27:19.299000Z",
+      "ready_at": "2026-05-11T09:27:19.300000Z",
+      "completed_at": "2026-05-11T09:27:19.300000Z"
+    },
+    "durations_seconds": {
+      "created_to_received_seconds": 1.2,
+      "received_to_validation_started_seconds": 0.05,
+      "validation_seconds": 0.002,
+      "validation_to_compilation_seconds": 0.048,
+      "compilation_seconds": 0.25,
+      "compilation_to_execution_seconds": 0.45,
+      "execution_seconds": 0.02,
+      "execution_to_postprocess_seconds": 0.001,
+      "postprocess_seconds": 0.278,
+      "ready_to_completed_seconds": 0.0,
+      "provider_total_seconds": 2.3
+    },
+    "client_timing": {
+      "total_seconds": 1.55
+    },
+    "timeline": [
+      {
+        "name": "created",
+        "provider_name": "created",
+        "timestamp": "2026-05-11T09:27:17Z"
+      },
+      {
+        "name": "execution_started",
+        "provider_name": "execution_started",
+        "timestamp": "2026-05-11T09:27:19Z"
+      },
+      {
+        "name": "execution_ended",
+        "provider_name": "execution_ended",
+        "timestamp": "2026-05-11T09:27:19.020000Z"
+      },
+      {
+        "name": "completed",
+        "provider_name": "completed",
+        "timestamp": "2026-05-11T09:27:19.300000Z"
+      }
+    ]
+  },
+  "calibration": {
+    "id": "45f3e1e2-7435-4591-97c2-5f27b8f4d0aa",
+    "timestamp": "2026-05-11T08:00:00Z",
+    "quality_summary": {
+      "qubits": {
+        "QB1": {
+          "t1_seconds": null,
+          "t2_seconds": null,
+          "readout_fidelity": null,
+          "readout_error": null
+        }
+      },
+      "gates": {
+        "prx": {
+          "mean_fidelity": null,
+          "duration_seconds": null,
+          "qubits": {
+            "QB1": {
+              "fidelity": null,
+              "duration_seconds": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "circuit_name": "iqm_submit_smoke",
+    "backend_access_path": "direct"
+  },
+  "errors": [],
+  "extensions": {
+    "iqm.v1": {
+      "calibration_set_id": "45f3e1e2-7435-4591-97c2-5f27b8f4d0aa",
+      "measurement_key": "m",
+      "qubit_mapping": {
+        "q[0]": "QB1"
+      }
+    }
+  },
+  "raw": {
+    "included": false,
+    "format": "iqm-native-json",
+    "artifacts": [
+      {
+        "name": "iqm-native-result",
+        "uri": "file:results/iqm_submit_smoke_result.json",
+        "media_type": "application/json",
+        "sha256": null,
+        "size_bytes": null
+      }
+    ]
+  }
+}

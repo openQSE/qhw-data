@@ -1,0 +1,147 @@
+{
+  "schema": "qhw-device-v1",
+  "provider": "synthetic",
+  "device": {
+    "id": "synthetic-20q-grid",
+    "name": "Synthetic 20Q Grid",
+    "version": "0.1",
+    "num_qubits": 20,
+    "technology": "superconducting",
+    "provider_device_id": null
+  },
+  "qubits": [
+    {
+      "id": "QB1",
+      "index": 0,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB2",
+      "index": 1,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB3",
+      "index": 2,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB4",
+      "index": 3,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB5",
+      "index": 4,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB6",
+      "index": 5,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB7",
+      "index": 6,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB8",
+      "index": 7,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB9",
+      "index": 8,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB10",
+      "index": 9,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB11",
+      "index": 10,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB12",
+      "index": 11,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB13",
+      "index": 12,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB14",
+      "index": 13,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB15",
+      "index": 14,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB16",
+      "index": 15,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB17",
+      "index": 16,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB18",
+      "index": 17,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB19",
+      "index": 18,
+      "status": "active",
+      "properties": {}
+    },
+    {
+      "id": "QB20",
+      "index": 19,
+      "status": "active",
+      "properties": {}
+    }
+  ],
+  "metadata": {
+    "description": "Synthetic 20-qubit grid for schema discussion and tests."
+  },
+  "extensions": {
+    "synthetic.v1": {
+      "source": "hand-authored synthetic example"
+    }
+  },
+  "raw": {
+    "included": false,
+    "format": null,
+    "artifacts": []
+  }
+}
