@@ -1,0 +1,640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openqse.org/schemas/qhw-result-v1.schema.json",
+  "title": "Quantum Hardware Result v1",
+  "description": "Provider-neutral quantum hardware execution result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider",
+    "device",
+    "job",
+    "result",
+    "timing"
+  ],
+  "properties": {
+    "schema": {
+      "const": "qhw-result-v1"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Provider or adapter namespace, such as iqm, ibm, braket, or simulator."
+    },
+    "device": {
+      "$ref": "#/$defs/device_ref"
+    },
+    "job": {
+      "$ref": "#/$defs/job"
+    },
+    "result": {
+      "$ref": "#/$defs/result_payload"
+    },
+    "timing": {
+      "$ref": "#/$defs/timing"
+    },
+    "calibration": {
+      "$ref": "#/$defs/calibration_ref"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Small provider-neutral metadata that is useful at runtime.",
+      "additionalProperties": true
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/error"
+      },
+      "default": []
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    },
+    "raw": {
+      "$ref": "#/$defs/raw"
+    }
+  },
+  "$defs": {
+    "device_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "num_qubits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Normalized status, such as submitted, queued, running, completed, failed, or cancelled."
+        },
+        "provider_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "submitted_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "result_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shots": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "num_circuits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "counts": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/counts"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/counts"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statevector": {
+          "$ref": "#/$defs/statevector"
+        },
+        "memory": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "observables": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/observable_result"
+          }
+        },
+        "success": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "description": "Measurement counts keyed by normalized bitstring.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "statevector": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "num_qubits",
+        "data"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "complex128-pairs",
+            "artifact-ref"
+          ]
+        },
+        "endianness": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "num_qubits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifact_ref"
+        }
+      }
+    },
+    "observable_result": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "variance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timestamps": {
+          "$ref": "#/$defs/timestamps"
+        },
+        "durations_seconds": {
+          "$ref": "#/$defs/durations"
+        },
+        "client_timing": {
+          "$ref": "#/$defs/client_timing"
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/timeline_event"
+          },
+          "default": []
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "submitted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "received_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "queued_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "validation_started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "validation_ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "compilation_started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "compilation_ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "execution_started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "execution_ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "postprocess_started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "postprocess_ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ready_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "completed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "durations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_to_received_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "received_to_validation_started_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "validation_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "validation_to_compilation_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "compilation_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "compilation_to_execution_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "execution_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "execution_to_postprocess_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "postprocess_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "ready_to_completed_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "provider_total_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        }
+      }
+    },
+    "client_timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "submit_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "wait_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "result_fetch_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        }
+      }
+    },
+    "timeline_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "timestamp"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "timestamp": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "provider_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "calibration_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timestamp": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "valid_until": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "quality_summary": {
+          "$ref": "#/$defs/quality_summary"
+        }
+      }
+    },
+    "quality_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qubits": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/qubit_quality"
+          }
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/gate_quality"
+          }
+        }
+      }
+    },
+    "qubit_quality": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "t1_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "t2_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "readout_fidelity": {
+          "$ref": "#/$defs/probability_or_null"
+        },
+        "readout_error": {
+          "$ref": "#/$defs/probability_or_null"
+        }
+      }
+    },
+    "gate_quality": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mean_fidelity": {
+          "$ref": "#/$defs/probability_or_null"
+        },
+        "mean_error": {
+          "$ref": "#/$defs/probability_or_null"
+        },
+        "duration_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        },
+        "qubits": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/gate_instance_quality"
+          }
+        },
+        "couplers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/gate_instance_quality"
+          }
+        }
+      }
+    },
+    "gate_instance_quality": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "fidelity": {
+          "$ref": "#/$defs/probability_or_null"
+        },
+        "error": {
+          "$ref": "#/$defs/probability_or_null"
+        },
+        "duration_seconds": {
+          "$ref": "#/$defs/non_negative_number_or_null"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "provider_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recoverable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced provider or runtime extensions. Generic consumers must ignore unknown namespaces.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "raw": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "included": {
+          "type": "boolean"
+        },
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload": {},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uri": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "non_negative_number_or_null": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "probability_or_null": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}
